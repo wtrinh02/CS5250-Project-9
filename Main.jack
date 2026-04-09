@@ -1,0 +1,97 @@
+class Main{
+
+    function void main(){
+        var int low;
+        var int high;
+        var int mid;
+        var int attempt;
+        var char response;
+        var boolean correct;
+
+
+        do Output.printString("TIKTOK HI-LO NUMBER GUESSING GAME");
+        do Output.println();
+        do Output.printString("CHOOSE A NUMBER BETWEEN 1 AND 100");
+        do Output.println();
+        do Output.printString("I WILL GUESS A NUMBER. ANSWER WITH:");
+        do Output.println();
+        do Output.printString("H = YOUR NUMBER IS HIGHER");
+        do Output.println();
+        do Output.printString("L = YOUR NUMBER IS LOWER");
+        do Output.println();
+        do Output.printString("C = CORRECT!");
+        do Output.println();
+        do Output.println();
+        do Output.printString("LET'S START. PLEASE CHOOSE A NUMBER BETWEEN 1 AND 100.");
+        do Keyboard.readInt(" ");
+        do Output.println();
+
+
+        let low = 1;
+        let high = 100;
+        let attempt = 0;
+        let correct = false;
+
+        while(~correct){
+
+            let mid= (low + high) / 2;
+            let attempt = attempt + 1;
+
+            do Output.printString("Attempt ");
+            do Output.printInt(attempt);
+            do Output.printString(": Is your number ");
+            do Output.printInt(mid);
+            do Output.printString("? (H/L/C): ");
+
+            let response = Keyboard.readChar();
+            do Output.println();
+
+            if(response = 67){
+                let correct = true;
+            }
+            else{
+                if(response = 72){
+                    let low = mid + 1;
+                }
+                else{
+                    if(response = 76){
+                        let high = mid - 1;
+                    }
+                    else{
+                        do Output.printString("PLEASE PRESS H, L, OR C!");
+                        do Output.println();
+                        let attempt = attempt - 1;
+                    }
+                }
+            }
+
+            if(~correct){
+                if(low > high){
+                    do Output.printString("DID YOU MAKE A MISTAKE?");
+                    do Output.println();
+                    do Output.printString("LET's TRY AGAIN!");
+                    let low = 1;
+                    let high = 100;
+                    let attempt = 0;
+                }
+            }    
+
+        }
+
+        do Output.println();
+        do Output.printString("GOT IT! YOUR NUMBER IS ");
+        do Output.printInt(mid);
+        do Output.printString("!");
+        do Output.println();
+        do Output.printString("I GUESSED IT IN ");
+        do Output.printInt(attempt);
+        do Output.printString(" attempt");
+        if (attempt > 1) {
+            do Output.printString("s");
+        }
+        do Output.printString(".");
+        do Output.println();
+
+        return;
+    }
+}
